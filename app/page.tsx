@@ -1,9 +1,5 @@
-import Image from "next/image";
+import DashboardPage from "@/features/Dashboard/dashboard";
 
 export default function Home() {
-  return (
-    <>
-    
-    </>
-  );
+  return <DashboardPage />;
 }
