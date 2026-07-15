@@ -46,7 +46,7 @@ const options = {
 
 export function PestDistributionChart() {
   return (
-    <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-md col-span-5">
+    <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-md">
       <div className="mb-md flex items-center justify-between">
         <span className="text-headline-sm font-bold text-on-surface">Pest Distribution</span>
         <button className="flex items-center gap-xs rounded-lg border border-outline-variant px-sm py-xs text-body-sm text-on-surface hover:bg-surface-container transition-colors cursor-pointer">

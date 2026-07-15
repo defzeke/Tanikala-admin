@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { SidebarProvider } from "@/components/common/sidebar-context";
+import { AppShell } from "@/components/common/app-shell";
 import { Footer } from "@/components/common/footer";
 import "./globals.css";
 
@@ -22,12 +24,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full`}>
       <body className="min-h-full">
-        <div className="flex min-h-screen">
-          <main className="ml-[280px] flex flex-1 flex-col" style={{ minHeight: "100vh" }}>
-            <div className="flex-1">{children}</div>
-            <Footer />
-          </main>
-        </div>
+        <SidebarProvider>
+          <div className="flex min-h-screen">
+            <AppShell>
+              {children}
+              <Footer />
+            </AppShell>
+          </div>
+        </SidebarProvider>
       </body>
     </html>
   );

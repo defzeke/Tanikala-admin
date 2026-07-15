@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Download, Printer, Plus, Search } from "lucide-react";
+import { ChevronDown, Download, Printer, Plus } from "lucide-react";
 import { Navbar } from "@/components/common/navbar";
 import { Topbar } from "@/components/common/topbar";
 import { Button } from "@/components/ui/button";
@@ -40,12 +40,12 @@ export default function DataAndReportingPage() {
 
       <div className="flex flex-col gap-lg p-lg">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-start justify-between gap-sm">
           <div>
             <h1 className="text-headline-md font-bold text-on-surface">Data & Reporting</h1>
             <p className="text-body-md text-on-surface-variant">Comprehensive pest outbreak analytics and report management</p>
           </div>
-          <div className="flex items-center gap-sm">
+          <div className="flex items-center gap-sm flex-wrap">
             <Button variant="outline" size="sm"><Download size={16} /> CSV</Button>
             <Button variant="outline" size="sm"><Printer size={16} /> PDF</Button>
             <Button variant="primary" size="sm"><Plus size={16} /> New Report</Button>
@@ -53,14 +53,18 @@ export default function DataAndReportingPage() {
         </div>
 
         {/* Charts bento row */}
-        <div className="grid grid-cols-12 gap-md">
-          <OutbreakFrequencyChart />
-          <PestDistributionChart />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-md">
+          <div className="lg:col-span-7">
+            <OutbreakFrequencyChart />
+          </div>
+          <div className="lg:col-span-5">
+            <PestDistributionChart />
+          </div>
         </div>
 
         {/* Data table */}
         <div className="flex flex-col gap-sm">
-          <div className="flex items-center gap-sm">
+          <div className="flex flex-wrap items-center gap-2">
             <select className="rounded-lg border border-outline-variant bg-surface-container-lowest px-sm py-xs text-body-sm text-on-surface cursor-pointer">
               <option>All Pest Types</option>
               <option>Locust</option>

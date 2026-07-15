@@ -6,7 +6,9 @@ import {
   ClipboardCheck,
   Wallet,
   Users,
+  X,
 } from "lucide-react";
+import { useSidebar } from "@/components/common/sidebar-context";
 
 interface NavItem {
   label: string;
@@ -27,12 +29,23 @@ interface NavbarProps {
   role: string;
 }
 
-export function Navbar({ activeRoute, role }: NavbarProps) {
+function SidebarContent({ activeRoute, role, onNavClick }: NavbarProps & { onNavClick?: () => void }) {
   return (
-    <aside className="fixed left-0 top-0 z-30 flex h-full w-[280px] flex-col border-r border-outline-variant bg-surface-container-low p-md">
-      <div className="flex flex-col gap-0 border-b border-outline-variant pb-md mb-md">
-        <h1 className="text-headline-sm font-bold text-primary">AgriAdmin</h1>
-        <p className="text-body-sm text-on-surface-variant">Regional Office</p>
+    <>
+      <div className="flex items-center justify-between border-b border-outline-variant pb-md mb-md">
+        <div>
+          <h1 className="text-headline-sm font-bold text-primary">AgriAdmin</h1>
+          <p className="text-body-sm text-on-surface-variant">Regional Office</p>
+        </div>
+        {onNavClick && (
+          <button
+            onClick={onNavClick}
+            className="lg:hidden rounded-lg p-xs text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer"
+            aria-label="Close menu"
+          >
+            <X size={20} />
+          </button>
+        )}
       </div>
 
       <nav className="flex flex-1 flex-col gap-1">
@@ -43,6 +56,7 @@ export function Navbar({ activeRoute, role }: NavbarProps) {
             <a
               key={item.route}
               href={item.route}
+              onClick={onNavClick}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg text-body-md font-semibold transition-colors ${
                 isActive
                   ? "bg-secondary-container text-on-secondary-container"
@@ -67,6 +81,40 @@ export function Navbar({ activeRoute, role }: NavbarProps) {
           </div>
         </div>
       </div>
-    </aside>
+    </>
+  );
+}
+
+export function Navbar({ activeRoute, role }: NavbarProps) {
+  const { isOpen, close } = useSidebar();
+
+  return (
+    <>
+      {/* Desktop: permanently visible, no translate */}
+      <div className="hidden lg:flex fixed left-0 top-0 z-30 h-full">
+        <aside className="flex h-full w-[280px] flex-col border-r border-outline-variant bg-surface-container-low p-md">
+          <SidebarContent activeRoute={activeRoute} role={role} />
+        </aside>
+      </div>
+
+      {/* Mobile/tablet: off-canvas drawer */}
+      <div className={`lg:hidden fixed inset-0 z-30 ${isOpen ? "" : "pointer-events-none"}`}>
+        <div
+          className={`absolute inset-0 bg-black/40 transition-opacity duration-200 ${
+            isOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={close}
+        />
+        <div
+          className={`relative h-full transition-transform duration-200 ease-out ${
+            isOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <aside className="flex h-full w-[280px] flex-col border-r border-outline-variant bg-surface-container-low p-md">
+            <SidebarContent activeRoute={activeRoute} role={role} onNavClick={close} />
+          </aside>
+        </div>
+      </div>
+    </>
   );
 }

@@ -31,17 +31,17 @@ export function AddVerifierModal({ open, onClose }: AddVerifierModalProps) {
       }}
     >
       <div
-        className="w-full max-w-lg rounded-2xl border border-outline-variant bg-surface-container-lowest p-lg shadow-xl"
+        className="w-full sm:max-w-lg border border-outline-variant bg-surface-container-lowest p-lg shadow-xl flex flex-col sm:rounded-2xl sm:m-4 min-h-screen sm:min-h-0 rounded-none sm:max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-md flex items-center justify-between">
+        <div className="mb-md flex items-center justify-between shrink-0">
           <h2 className="text-headline-sm font-bold text-on-surface">Add New User</h2>
           <button onClick={onClose} className="rounded-lg p-xs text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer">
             <X size={20} />
           </button>
         </div>
 
-        <div className="flex flex-col gap-md">
+        <div className="flex flex-col gap-md flex-1">
           <div>
             <label className="mb-xs block text-body-sm font-semibold text-on-surface">Full Name</label>
             <input
@@ -115,7 +115,7 @@ export function AddVerifierModal({ open, onClose }: AddVerifierModalProps) {
           </div>
         </div>
 
-        <div className="mt-lg flex justify-end gap-sm">
+        <div className="mt-lg flex justify-end gap-sm shrink-0">
           <Button variant="outline" size="md" onClick={onClose}>Cancel</Button>
           <Button variant="primary" size="md" onClick={handleSubmit}>Confirm & Create User</Button>
         </div>

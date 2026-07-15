@@ -59,7 +59,7 @@ export default function VerificationOversightPage() {
         </div>
 
         {/* 3-stat row */}
-        <div className="grid grid-cols-3 gap-md">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
           <StatCard
             icon={<TrendingDown size={20} />}
             label="Avg Response Time"
@@ -84,9 +84,9 @@ export default function VerificationOversightPage() {
         </div>
 
         {/* Two-column bento */}
-        <div className="grid grid-cols-12 gap-md">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-md">
           {/* Left column */}
-          <div className="col-span-4 flex flex-col gap-md">
+          <div className="lg:col-span-4 flex flex-col gap-md">
             {/* Inactive Areas Alert */}
             <div className="rounded-xl border border-error-container bg-error-container/10 p-md">
               <div className="mb-sm flex items-center gap-sm">
@@ -130,8 +130,8 @@ export default function VerificationOversightPage() {
           </div>
 
           {/* Right column - Technician table */}
-          <div className="col-span-8 rounded-xl border border-outline-variant bg-surface-container-lowest p-md">
-            <div className="mb-sm flex items-center justify-between">
+          <div className="lg:col-span-8 rounded-xl border border-outline-variant bg-surface-container-lowest p-md">
+            <div className="mb-sm flex flex-wrap items-center justify-between gap-sm">
               <span className="text-body-md font-bold text-on-surface">BAT Technician Performance</span>
               <select
                 value={sortBy}

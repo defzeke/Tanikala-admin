@@ -35,7 +35,7 @@ export default function DashboardPage() {
       />
 
       <div className="flex flex-col gap-lg p-lg">
-        <div className="grid grid-cols-4 gap-md">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
           {statCards.map((card) => (
             <StatCard
               key={card.label}
@@ -49,18 +49,18 @@ export default function DashboardPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-sm rounded-xl border border-outline-variant bg-surface-container-lowest px-md py-sm">
-          <span className="text-body-sm font-semibold text-on-surface-variant">Date Range:</span>
+        <div className="flex flex-wrap gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest px-md py-sm">
+          <span className="text-body-sm font-semibold text-on-surface-variant self-center">Date Range:</span>
           <button className="flex items-center gap-xs rounded-lg border border-outline-variant px-sm py-xs text-body-sm text-on-surface hover:bg-surface-container transition-colors cursor-pointer">
             This Month
             <ChevronDown size={14} />
           </button>
-          <span className="text-body-sm font-semibold text-on-surface-variant">Pest Type:</span>
+          <span className="text-body-sm font-semibold text-on-surface-variant self-center">Pest Type:</span>
           <button className="flex items-center gap-xs rounded-lg border border-outline-variant px-sm py-xs text-body-sm text-on-surface hover:bg-surface-container transition-colors cursor-pointer">
             All
             <ChevronDown size={14} />
           </button>
-          <span className="text-body-sm font-semibold text-on-surface-variant">Location:</span>
+          <span className="text-body-sm font-semibold text-on-surface-variant self-center">Location:</span>
           <button className="flex items-center gap-xs rounded-lg border border-outline-variant px-sm py-xs text-body-sm text-on-surface hover:bg-surface-container transition-colors cursor-pointer">
             All Regions
             <ChevronDown size={14} />

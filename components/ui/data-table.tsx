@@ -16,7 +16,7 @@ interface DataTableProps<T> {
 export function DataTable<T>({ columns, data, keyExtractor }: DataTableProps<T>) {
   return (
     <div className="overflow-x-auto rounded-xl border border-outline-variant">
-      <table className="w-full text-left text-body-sm">
+      <table className="w-full text-left text-body-sm min-w-[640px]">
         <thead>
           <tr className="bg-surface-container-high">
             {columns.map((col) => (

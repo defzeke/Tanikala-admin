@@ -40,7 +40,7 @@ const options = {
 
 export function OutbreakFrequencyChart() {
   return (
-    <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-md col-span-7">
+    <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-md">
       <div className="mb-md flex items-center justify-between">
         <span className="text-headline-sm font-bold text-on-surface">Outbreak Frequency</span>
         <button className="flex items-center gap-xs rounded-lg border border-outline-variant px-sm py-xs text-body-sm text-on-surface hover:bg-surface-container transition-colors cursor-pointer">

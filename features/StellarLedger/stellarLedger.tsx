@@ -89,7 +89,6 @@ export default function StellarLedgerPage() {
       <div className="flex flex-col gap-lg p-lg">
         {/* Intro banner */}
         <div className="relative overflow-hidden rounded-xl border border-outline-variant bg-primary-container/10 p-lg">
-          {/* Dot-grid background */}
           <div
             className="absolute inset-0 opacity-[0.04]"
             style={{
@@ -102,7 +101,7 @@ export default function StellarLedgerPage() {
             <p className="text-body-lg text-on-surface-variant max-w-2xl">
               Our ledger utilizes the Stellar network to ensure immutable, decentralized storage of agricultural reports and incentive disbursements. Every data point is cryptographically signed and publicly verifiable, eliminating fraud and ensuring scout transparency.
             </p>
-            <div className="mt-md flex items-center gap-sm">
+            <div className="mt-md flex flex-wrap items-center gap-sm">
               <span className="flex items-center gap-xs rounded-full bg-secondary-container px-sm py-0.5 text-label-md font-semibold text-on-secondary-container">
                 <BadgeCheck size={14} /> Protocol Status: Active
               </span>
@@ -119,7 +118,7 @@ export default function StellarLedgerPage() {
 
         {/* Reward Disbursement Log */}
         <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-md">
-          <div className="mb-sm flex items-center justify-between">
+          <div className="mb-sm flex flex-wrap items-center justify-between gap-sm">
             <h2 className="text-headline-sm font-bold text-on-surface">Reward Disbursement Log</h2>
             <div className="flex items-center gap-sm">
               <span className="text-body-sm text-on-surface-variant">Total Paid (24h): <strong className="text-on-surface">1,240 XLM</strong></span>

@@ -7,12 +7,11 @@ interface PestActivityMapProps {
   center: [number, number];
   zoom: number;
   className?: string;
-  children?: React.ReactNode;
 }
 
-export function PestActivityMap({ center, zoom, className = "", children }: PestActivityMapProps) {
+export function PestActivityMap({ center, zoom, className = "" }: PestActivityMapProps) {
   return (
-    <div className={`relative ${className}`}>
+    <div className={`absolute inset-0 ${className}`}>
       <MapContainer
         center={center}
         zoom={zoom}
@@ -26,14 +25,6 @@ export function PestActivityMap({ center, zoom, className = "", children }: Pest
           attribution='&copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
         />
       </MapContainer>
-      {/* Overlays rendered above the map */}
-      {children && (
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="pointer-events-auto size-full">
-            {children}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

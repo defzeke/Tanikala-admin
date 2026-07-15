@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, X, ChevronLeft, ChevronRight, Pencil, UserX, RefreshCw, Search } from "lucide-react";
+import { Plus, X, ChevronLeft, ChevronRight, Pencil, UserX, RefreshCw } from "lucide-react";
 import { Navbar } from "@/components/common/navbar";
 import { Topbar } from "@/components/common/topbar";
 import { Button } from "@/components/ui/button";
@@ -68,7 +68,7 @@ export default function UserManagementPage() {
 
       <div className="flex flex-col gap-lg p-lg">
         {/* Header + Add button */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-sm">
           <h1 className="text-headline-md font-bold text-on-surface">User Management</h1>
           <Button variant="primary" size="sm" onClick={() => setModalOpen(true)}>
             <Plus size={16} /> Add New User
@@ -76,12 +76,12 @@ export default function UserManagementPage() {
         </div>
 
         {/* Tab row */}
-        <div className="flex gap-sm border-b border-outline-variant">
+        <div className="flex gap-sm border-b border-outline-variant overflow-x-auto">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`pb-sm px-sm text-body-md font-semibold border-b-2 transition-colors cursor-pointer ${
+              className={`pb-sm px-sm text-body-md font-semibold border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === tab.id
                   ? "border-primary text-primary"
                   : "border-transparent text-on-surface-variant hover:text-on-surface"
@@ -94,7 +94,7 @@ export default function UserManagementPage() {
         </div>
 
         {/* Filter chips */}
-        <div className="flex items-center gap-sm">
+        <div className="flex flex-wrap items-center gap-2">
           {chips.region && (
             <span className="inline-flex items-center gap-xs rounded-full bg-secondary-container px-sm py-0.5 text-label-md font-semibold text-on-secondary-container">
               Region: {chips.region}
@@ -124,7 +124,7 @@ export default function UserManagementPage() {
         />
 
         {/* Pagination */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-sm">
           <span className="text-body-sm text-on-surface-variant">Showing 1-3 of 48 records</span>
           <div className="flex items-center gap-xs">
             <button className="flex size-8 items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-colors cursor-pointer">
