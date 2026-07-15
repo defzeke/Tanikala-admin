@@ -34,7 +34,7 @@ function SidebarContent({ activeRoute, role, onNavClick }: NavbarProps & { onNav
     <>
       <div className="flex items-center justify-between border-b border-outline-variant pb-md mb-md">
         <div>
-          <h1 className="text-headline-sm font-bold text-primary">AgriAdmin</h1>
+          <h1 className="text-headline-sm font-bold text-primary">Tanikala Admin</h1>
           <p className="text-body-sm text-on-surface-variant">Regional Office</p>
         </div>
         {onNavClick && (
